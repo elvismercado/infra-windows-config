@@ -1,14 +1,15 @@
 ---
-description: "Review a Copilot prompt file for bugs, gaps, and improvements. Presents findings for approval before editing."
-agent: "agent"
-argument-hint: "Path to the prompt file to review (e.g., .github/prompts/scaffold-repo.prompt.md)"
+name: review-prompt
+description: "Review a Copilot skill or prompt file for bugs, gaps, and improvements. Presents findings for approval before editing."
+argument-hint: "Path to the skill or prompt file to review (e.g., .github/skills/scaffold-repo/SKILL.md)"
+disable-model-invocation: true
 ---
 
-Review the specified prompt file for correctness and completeness.
+Review the specified skill or prompt file for correctness and completeness.
 
 ## 1. Ingest
 
-Read the entire prompt file. If it references external files (seed data, conventions, copilot-instructions), read those too.
+Read the entire skill or prompt file. If it references external files (seed data, conventions, copilot-instructions), read those too.
 
 ## 2. Analyze
 

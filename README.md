@@ -30,7 +30,7 @@ npm). Authenticate GitHub CLI separately with `gh auth login` when needed.
 ## Adding Apps
 
 See [docs/APP-LIST.md](docs/APP-LIST.md) for the full app catalog.
-To add a new app, use the `add-app` prompt or create a script in `setup/apps/`.
+To add a new app, use the `/add-app` skill or create a script in `setup/apps/`.
 
 ## Clean Install
 
@@ -42,12 +42,12 @@ For unattended Windows installation, see [`unattend/`](unattend/).
 infra-windows-config/
 ├── .github/
 │   ├── copilot-instructions.md
-│   └── prompts/
-│       ├── add-app.prompt.md
-│       ├── add-profile.prompt.md
-│       ├── review-prompt.prompt.md
-│       ├── scaffold-repo.prompt.md
-│       └── update-docs.prompt.md
+│   └── skills/
+│       ├── add-app/SKILL.md
+│       ├── add-profile/SKILL.md
+│       ├── review-prompt/SKILL.md
+│       ├── scaffold-repo/SKILL.md
+│       └── windows-update-docs/SKILL.md
 ├── .gitignore
 ├── README.md
 ├── bootstrap.ps1

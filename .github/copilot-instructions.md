@@ -13,7 +13,7 @@
 - `setup/apps-config/` - post-install app configuration (vscode, terminal)
 - `docs/` - documentation (PROFILES.md, APP-LIST.md, SHORTCUTS.md)
 - `unattend/` - reference `autounattend.xml` for clean Windows installs (not part of bootstrap pipeline; maintained manually)
-- `.github/prompts/` - Copilot prompt files (scaffold-repo, review-prompt, add-app, add-profile, update-docs)
+- `.github/skills/` - Copilot skills, invoked as `/<name>` (scaffold-repo, review-prompt, add-app, add-profile, windows-update-docs)
 
 ## Conventions
 
@@ -74,7 +74,7 @@
 - When adding a new app: create the app script and add a row to `docs/APP-LIST.md`
 - When adding a new profile: create the profile script and add a column to `docs/PROFILES.md`
 - When modifying profile membership: update the `docs/PROFILES.md` matrix
-- When modifying folder structure: update the tree in `README.md`, the copilot-instructions Project Structure section, and the scaffold prompt Step 2
+- When modifying folder structure: update the tree in `README.md`, the copilot-instructions Project Structure section, and the `scaffold-repo` skill Step 2
 
 ## Known Gotchas
 

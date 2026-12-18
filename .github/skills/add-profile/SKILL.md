@@ -1,10 +1,11 @@
 ---
+name: add-profile
 description: "Add a new setup profile. Creates the profile script and updates docs."
-agent: "agent"
 argument-hint: "Profile name, description, and which app categories to include"
+disable-model-invocation: true
 ---
 
-Add a new profile following the conventions in [copilot-instructions.md](../copilot-instructions.md).
+Add a new profile following the conventions in [copilot-instructions.md](../../copilot-instructions.md).
 
 ## 1. Gather requirements
 

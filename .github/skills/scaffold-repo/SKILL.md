@@ -1,7 +1,8 @@
 ---
+name: scaffold-repo
 description: "Scaffold a declarative Windows setup repo from seed data. Creates folder structure, bootstrap script, app catalog, profiles, config scripts, docs, and Copilot instructions."
-agent: "agent"
 argument-hint: "No arguments needed — reads seed files from the scaffolding folder"
+disable-model-invocation: true
 ---
 
 Scaffold a complete declarative Windows setup repository in the current workspace root. Read the preserved seed data from `scaffolding/`, then create the generated setup files beside that folder. Do not move, delete, or overwrite the seed files.
@@ -60,12 +61,12 @@ The `scaffolding/` directory is source/reference data and must remain unchanged.
 │   └── SHORTCUTS.md
 └── .github/
     ├── copilot-instructions.md
-    └── prompts/
-        ├── scaffold-repo.prompt.md
-        ├── review-prompt.prompt.md
-        ├── add-app.prompt.md
-        ├── add-profile.prompt.md
-        └── update-docs.prompt.md
+    └── skills/
+        ├── scaffold-repo/SKILL.md
+        ├── review-prompt/SKILL.md
+        ├── add-app/SKILL.md
+        ├── add-profile/SKILL.md
+        └── windows-update-docs/SKILL.md
 ```
 
 ## 3. Generate `settings.example.json`, `.gitignore`
@@ -732,7 +733,7 @@ See [docs/PROFILES.md](docs/PROFILES.md) for the full profile matrix.
 ## Adding Apps
 
 See [docs/APP-LIST.md](docs/APP-LIST.md) for the full app catalog.
-To add a new app, use the `add-app` prompt or create a script in `setup/apps/`.
+To add a new app, use the `/add-app` skill or create a script in `setup/apps/`.
 
 ## Clean Install
 
@@ -740,7 +741,7 @@ For unattended Windows installation, see [`unattend/`](unattend/).
 
 ## Repo Structure
 
-(include the folder tree — keep in sync with copilot-instructions and the scaffold prompt Step 2)
+(include the folder tree — keep in sync with copilot-instructions and the `scaffold-repo` skill Step 2)
 ```
 
 ### docs/PROFILES.md
@@ -866,7 +867,7 @@ Repository conventions and gotcha database for Copilot:
 - `setup/apps-config/` — post-install app configuration (vscode, terminal)
 - `docs/` — documentation (PROFILES.md, APP-LIST.md, SHORTCUTS.md)
 - `unattend/` — reference `autounattend.xml` for clean Windows installs (not part of bootstrap pipeline; maintained manually)
-- `.github/prompts/` — Copilot prompt files (scaffold-repo, review-prompt, add-app, add-profile, update-docs)
+- `.github/skills/` — Copilot skills, invoked as `/<name>` (scaffold-repo, review-prompt, add-app, add-profile, windows-update-docs)
 
 ## Conventions
 
@@ -927,7 +928,7 @@ Repository conventions and gotcha database for Copilot:
 - When adding a new app: create the app script AND add a row to `docs/APP-LIST.md`
 - When adding a new profile: create the profile script AND add a column to `docs/PROFILES.md`
 - When modifying profile membership: update the `docs/PROFILES.md` matrix
-- When modifying folder structure: update the tree in `README.md`, the copilot-instructions Project Structure section, and the scaffold prompt Step 2
+- When modifying folder structure: update the tree in `README.md`, the copilot-instructions Project Structure section, and the `scaffold-repo` skill Step 2
 
 ## Known Gotchas
 
@@ -942,26 +943,29 @@ Repository conventions and gotcha database for Copilot:
 - Config scripts are dot-sourced so they inherit `$Settings` and `$DryRun` from the caller's scope
 ```
 
-## 14. Generate prompt files in `.github/prompts/`
+## 14. Generate skills in `.github/skills/`
 
-### scaffold-repo.prompt.md
+Each skill lives in its own folder as `SKILL.md`. The folder name must match the skill's `name` field. Skills are invoked explicitly as `/<name>`.
 
-This file already exists in the repo — preserve it as-is. Do not overwrite or regenerate.
-
-### review-prompt.prompt.md
+### scaffold-repo/SKILL.md
 
 This file already exists in the repo — preserve it as-is. Do not overwrite or regenerate.
 
-### add-app.prompt.md
+### review-prompt/SKILL.md
+
+This file already exists in the repo — preserve it as-is. Do not overwrite or regenerate.
+
+### add-app/SKILL.md
 
 ```markdown
 ---
+name: add-app
 description: "Add a new app to the Windows setup repo. Creates the app script and updates docs."
-agent: "agent"
 argument-hint: "App name, winget ID, category, and which profiles to add it to"
+disable-model-invocation: true
 ---
 
-Add a new app following the conventions in [copilot-instructions.md](../copilot-instructions.md).
+Add a new app following the conventions in [copilot-instructions.md](../../copilot-instructions.md).
 
 ## 1. Gather requirements
 
@@ -994,16 +998,17 @@ For each target profile in `setup/profiles/<profile>.ps1`:
 If the app needs post-install configuration, create `setup/apps-config/<kebab-name>.ps1` and set the `ConfigScript` path in the app script.
 ```
 
-### add-profile.prompt.md
+### add-profile/SKILL.md
 
 ```markdown
 ---
+name: add-profile
 description: "Add a new setup profile. Creates the profile script and updates docs."
-agent: "agent"
 argument-hint: "Profile name, description, and which app categories to include"
+disable-model-invocation: true
 ---
 
-Add a new profile following the conventions in [copilot-instructions.md](../copilot-instructions.md).
+Add a new profile following the conventions in [copilot-instructions.md](../../copilot-instructions.md).
 
 ## 1. Gather requirements
 
@@ -1029,15 +1034,18 @@ Create `setup/profiles/<name>.ps1` that:
 - Add a row to the profiles table in `README.md`
 ```
 
-### update-docs.prompt.md
+### windows-update-docs/SKILL.md
 
 ```markdown
 ---
+name: windows-update-docs
 description: "Audit documentation against actual repo state. Finds missing or stale entries in APP-LIST.md and PROFILES.md."
-mode: "plan"
+disable-model-invocation: true
 ---
 
 Audit the documentation against the actual repo contents.
+
+> **Read-only:** This skill replaces a Plan-mode prompt. Do not create, edit, or delete files while running it; present the findings and stop. Make changes only after the user explicitly approves them.
 
 ## 1. Scan app scripts
 

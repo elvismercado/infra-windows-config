@@ -1,10 +1,11 @@
 ---
+name: add-app
 description: "Add a new app to the Windows setup repo. Creates the app script and updates docs."
-agent: "agent"
 argument-hint: "App name, winget ID, category, and which profiles to add it to"
+disable-model-invocation: true
 ---
 
-Add a new app following the conventions in [copilot-instructions.md](../copilot-instructions.md).
+Add a new app following the conventions in [copilot-instructions.md](../../copilot-instructions.md).
 
 ## 1. Gather requirements
 

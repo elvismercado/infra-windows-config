@@ -1,9 +1,12 @@
 ---
+name: windows-update-docs
 description: "Audit documentation against actual repo state. Finds missing or stale entries in APP-LIST.md and PROFILES.md."
-mode: "plan"
+disable-model-invocation: true
 ---
 
 Audit the documentation against the actual repo contents.
+
+> **Read-only:** This skill replaces a Plan-mode prompt. Do not create, edit, or delete files while running it; present the findings and stop. Make changes only after the user explicitly approves them.
 
 ## 1. Scan app scripts
 

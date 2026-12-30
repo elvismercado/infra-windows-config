@@ -22,12 +22,15 @@ The `scaffolding/` directory is source/reference data and must remain unchanged.
 
 ## 2. Create folder structure
 
+Preserve the root `AGENTS.md` if it exists. Otherwise, create a short entrypoint that links to `.github/copilot-instructions.md`, explains how to discover applicable guidance and explicitly invoked skills, and points to setup documentation without copying its rules.
+
 ```
 ├── scaffolding/                 (existing seed files — preserve unchanged)
 │   ├── winget-packages.json
 │   ├── keyboard-manager.json
 │   ├── fancyzones-layout.json
 │   └── README.md
+├── AGENTS.md
 ├── README.md
 ├── .gitignore
 ├── settings.example.json
@@ -856,6 +859,7 @@ Repository conventions and gotcha database for Copilot:
 
 ## Project Structure
 
+- `AGENTS.md` — entrypoint for coding agents that points to authoritative `.github/` guidance
 - `settings.example.json` — template for per-machine identity (copy to `settings.json`)
 - `.gitignore` — ignores `settings.json` and `setup.log`
 - `bootstrap.ps1` — entry point (pre-flight checks, profile selection, runs setup; supports `-DryRun`)

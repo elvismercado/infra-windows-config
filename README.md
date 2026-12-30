@@ -49,6 +49,7 @@ infra-windows-config/
 │       ├── scaffold-repo/SKILL.md
 │       └── windows-update-docs/SKILL.md
 ├── .gitignore
+├── AGENTS.md
 ├── README.md
 ├── bootstrap.ps1
 ├── docs/

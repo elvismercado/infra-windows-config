@@ -2,6 +2,7 @@
 
 ## Project Structure
 
+- `AGENTS.md` - entrypoint for coding agents that points to authoritative `.github/` guidance
 - `settings.example.json` - template for per-machine identity (copy to `settings.json`)
 - `.gitignore` - ignores `settings.json` and `setup.log`
 - `bootstrap.ps1` - entry point (pre-flight checks, profile selection, runs setup; supports `-DryRun`)
